@@ -33,3 +33,7 @@ tfplan
 terraform.tfvars
 lab-env.sh
 *.bak
+
+# Generated iteration 8 settings
+backend.tf
+state-bucket.generated.tf

@@ -1,5 +1,5 @@
 resource "aws_s3_bucket" "terraform_state" {
-  bucket        = "rattana-rueanmoon-apl-tfstate-573535109120-20261118123946"
+  bucket = local.state_bucket_name
   force_destroy = false
 
   lifecycle {
@@ -9,7 +9,7 @@ resource "aws_s3_bucket" "terraform_state" {
   tags = {
     Team        = "APL"
     ManagedBy   = "terraform"
-    Environment = var.ec2_name
+    Environment = local.ec2_name
   }
 }
 

@@ -4,12 +4,12 @@
 
 
 resource "aws_instance" "devops_school_level3" {
-  ami                         = var.ami_id
+  ami                         = local.ami_id
   instance_type               = var.ec2_type
-  subnet_id                   = var.subnet_id
-  key_name                    = var.keypair
+  subnet_id                   = local.subnet_id
+  key_name                    = local.keypair
   associate_public_ip_address = true
-  vpc_security_group_ids      = [var.main_sg_id]
+  vpc_security_group_ids      = [local.main_sg_id]
 
   user_data                   = file("${path.module}/user-data.web.sh")
   user_data_replace_on_change = true
@@ -30,6 +30,6 @@ resource "aws_instance" "devops_school_level3" {
   }
 
   tags = {
-    Name = var.ec2_name
+    Name = local.ec2_name
   }
 }
